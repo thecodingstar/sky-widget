@@ -53,8 +53,8 @@ Security** and choose **Open Anyway**. Or build it yourself (below); it takes ab
   each have their own silhouette, in 2D and 3D.
 - **Today.** Planes seen today, an hour-by-hour chart, the busiest hour, top airlines,
   top aircraft, and the highest and fastest plane. Kept across restarts.
-- **Light on your Mac.** About 2% CPU in 2D and 4% in 3D on an Apple silicon Mac. It
-  stops fetching while your Mac sleeps.
+- **Light on your Mac.** See [Performance](#performance). It stops fetching while your
+  Mac sleeps.
 
 ## Using it
 
@@ -62,6 +62,21 @@ Security** and choose **Open Anyway**. Or build it yourself (below); it takes ab
 - **Right-click** for size (Large or Extra Large), planes on the ground, refresh,
   **Set Location…**, and quit.
 - **Fold sections:** click the chevron next to RADAR, FLIGHTS or TODAY.
+
+## Performance
+
+Measured on an Apple M6 Mac mini (12 cores) with about 10–35 planes in range:
+
+| | Sky Widget |
+|---|---|
+| CPU | 1.5–4% of one core in 2D (about 0.3% of the whole Mac); roughly double in 3D, and more only while you drag to orbit |
+| Memory | about 65 MB, steady over time |
+| Energy impact | about 4 in Activity Monitor (a busy browser tab is often 20–40) |
+| Network | one small request every 5 seconds; none while the Mac sleeps |
+
+Between updates the app is idle: it redraws the radar once a second, and the rotating
+sweep is animated by macOS itself rather than by the app. It's lightest when the widget is
+covered by other windows, in 2D, at the Large size.
 
 ## Update or uninstall
 
